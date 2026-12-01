@@ -1,13 +1,14 @@
 ## PUBGLite-PrivateServer
 Experimental PUBG PC Lite Open Source Private Server.
 
-OG:BG Discord: https://discord.gg/Qx9Cqx4VEq 
 OG:BG Telegram: https://t.me/ogbattlegrounds
 Stable releases are thoroughly stress tested on our public server before every source code release. Staging releases include changes we haven't tested enough, but that work.
-To play online with other players, join the Discord or Telegram link above. 
+To play online with other players, join the Telegram link above. 
+
+Source code is in /native/src :)
 
 ## LICENSE NOTICE
-Copyright (C) 2026 H4TIUX & Phikill
+Copyright (C) 2026 H4TIUX, Phikill & Tressy
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as published
@@ -21,14 +22,6 @@ GNU Affero General Public License for more details.
 
 You should have received a copy of the GNU Affero General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
-
-## How to use
-- Download PUBG Lite game version 1.4.0.15
-- Choose the branch you wish to use
-- Compile the dll in x64-Release
-- Sign the DLL using the provided fakesign tool (/sign)
-- Rename the output DLL to discord-rpc.dll and replace it with the game's original (make a backup of the original first) (\Client\ShadowTrackerExtra\Plugins\Discord\Binaries\Win64\discord-rpc.dll)
-- Launch the game with the -AllowJoinAnyMatchState launch parameter
 
 ## Support me
 XMR (Monero): `47Zi9SA11YMFmMevp6BFaQ3oH3NBH779tYrt3odTpBQ28BKWv7mYPCDihNyuZYU9sbMgbgFXkJpXkahgCp6drc1U5Wmrqpb` \

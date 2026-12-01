@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Erangel Solo LAN</title>
+<style>body{background:#15191d;color:#eee;font:24px Arial,sans-serif;margin:48px}h1{color:#efb323}#detail{font-size:18px;color:#c5c5c5}</style>
+<script src="coherent.js"></script></head>
+<body><h1>Erangel Solo LAN</h1><p id="status">Loading the game…</p>
+<script>
+(function(){
+  var params={},parts=location.search.slice(1).split('&');
+  for(var i=0;i<parts.length;i++){var item=parts[i].split('=');params[item[0]]=decodeURIComponent(item[1]||'');}
+  var address=params.address||'',port=params.port||'',started=false;
+  function report(step){document.getElementById('status').textContent=step;try{var x=new XMLHttpRequest();x.open('POST','/status',true);x.setRequestHeader('Content-Type','text/plain');x.send(step);}catch(e){}}
+  function validAddress(value){var p=value.split('.');if(p.length!==4)return false;for(var i=0;i<4;i++)if(!/^\d{1,3}$/.test(p[i])||Number(p[i])>255)return false;return true;}
+  function ready(){if(started)return;started=true;if(!validAddress(address)||!/^\d{1,5}$/.test(port)||Number(port)<1||Number(port)>65535){report('Invalid LAN address.');return;}
+    var permission = new XMLHttpRequest();
+    permission.open('POST','/join-once',true);
+    permission.onreadystatechange=function(){
+      if(permission.readyState!==4)return;
+      var entry='';
+      if(permission.status===200){
+        try{entry=JSON.parse(permission.responseText).entry||'';}catch(e){report('Invalid LAN entry response.');return;}
+      }else if(permission.status===204){entry=params.entry||'';}
+      else{report(permission.status===409?'To join again, close the LAN game and run Join again.':'Could not get a fresh LAN entry from the host. Check the Host window and restart Join.');return;}
+      if(!/^[a-z0-9_-]{1,64}\.[0-9]{1,12}\.[a-f0-9]{64}$/.test(entry)){report('The LAN host returned an invalid entry.');return;}
+      report('Connecting to the LAN server…');
+      engine.trigger('JoinToDedicatedServer',address+':'+port+'?ErangelEntry='+entry+
+        '?PlayerName='+encodeURIComponent(params.name||''),'');
+    };
+    permission.send(null);
+  }
+  report('Local menu loaded.');
+  if(window.engine){if(engine.whenReady&&engine.whenReady.then)engine.whenReady.then(ready);else if(engine.on)engine.on('Ready',ready);else ready();}
+  else report('The game menu connection is unavailable.');
+})();
+</script></body></html>

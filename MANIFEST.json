@@ -1,0 +1,761 @@
+{
+  "schema": 1,
+  "map": "Erangel",
+  "mode": "Battle Royale Solo LAN",
+  "date": "2026-12-01",
+  "kind": "source-only",
+  "files": {
+    "Build.ps1": {
+      "sha256": "1BC36AE31CACDD24F05577EB71995F5D9532B02AA93C4066E57294F8B0A9878F",
+      "bytes": 2517
+    },
+    "ErangelLateJoin.ini": {
+      "sha256": "9613804FDE7A51E5B3C44C50385DF1F1BC3A12921BC3A761669A936DC103AD5F",
+      "bytes": 598
+    },
+    "ErangelServerRunner.cs": {
+      "sha256": "BF7F0E416F74FF3A052CEFEF93846A0A7D682B4F273282B033C3A4CB532095C8",
+      "bytes": 2844
+    },
+    "Host-Erangel.cmd": {
+      "sha256": "B35222CDEC55173EAB4D6D8E6945DD6600C8FF05D46EC0FF6581341EBD2F550C",
+      "bytes": 267
+    },
+    "Host-Erangel.ps1": {
+      "sha256": "049D64774B64533418DD38F34F0D565A55165EC7AAE0626EA5514EA04B0D4671",
+      "bytes": 4290
+    },
+    "Join-Erangel.cmd": {
+      "sha256": "68E9C044886BB6CD112600943FA1E3B290811F5038F527AEE4EB6A0C3C2265A7",
+      "bytes": 267
+    },
+    "Join-Erangel.ps1": {
+      "sha256": "7A3978D63AEC53DEDC4158821D2E91E2CBAEDA629D427F4C19006E51C47F194B",
+      "bytes": 2729
+    },
+    "JoinClient/Join.ps1": {
+      "sha256": "0876AAB9413EA9688ABFBB6B3A2975469B0396BC8236528FF3973E2B9C751614",
+      "bytes": 529
+    },
+    "JoinClient/JoinErangelLan.cs": {
+      "sha256": "53A8B05A638883116AE2F4764FE3812A34AF532FD543EBB09C110E6B696DBF9F",
+      "bytes": 9123
+    },
+    "JoinClient/LanSessionServer.cs": {
+      "sha256": "C704DA124E2F096F313502568A44C34AECAD24EFBB4208E5A186356065E7DA6B",
+      "bytes": 5826
+    },
+    "JoinClient/LocalGameBridge.cs": {
+      "sha256": "1A6C0F8E1687774A958B603E66C1E004B5EC37269237D4A5C238986B2F62D2E6",
+      "bytes": 5304
+    },
+    "JoinClient/RuntimeAssets/Lobby/coherent.js": {
+      "sha256": "76DB388434AD95B57D6FEDBF124E1DDD0431ED46D1CEF8360FA90812FDA9A1F1",
+      "bytes": 20917
+    },
+    "JoinClient/RuntimeAssets/Lobby/index.html": {
+      "sha256": "3E5AAD5F92F6A91DE8490C45696EF1BF7FD1919A265DCB3A55C400C6EFE47178",
+      "bytes": 2431
+    },
+    "LanNetworkPolicy.cs": {
+      "sha256": "4B0E33DFF1A1496D4C0E4C7760C9287C6929F34E9DD06FDCF0884474A57FBE5A",
+      "bytes": 4714
+    },
+    "LanTickets.cs": {
+      "sha256": "0EB189728E9EF5ED1D9FC65C8D60A224ABC8739F3B299FB816B8E92E5839D304",
+      "bytes": 3747
+    },
+    "README.txt": {
+      "sha256": "74E7EC1F79495595ADF245E8E8482D6615094EF8C312D53F7E1B2287BEB34270",
+      "bytes": 7068
+    },
+    "RuntimeAssets/Erangel/Common-Gameplay.cmd": {
+      "sha256": "709F15BB83615166E10F51D8D74D7E728D6E84E2E24906D753037D28C131FF4C",
+      "bytes": 1460
+    },
+    "RuntimeAssets/Erangel/Common-Inventory.cmd": {
+      "sha256": "B32B1C36F70341CB9F1E124C053406DA9A822C1A2162BDDB89220BFB77C1CCC1",
+      "bytes": 1073
+    },
+    "RuntimeAssets/ErangelBotBuildings-v1.txt": {
+      "sha256": "A30D74AC00C11961AC464460C253F2F9E614D4667C6A07845BA79C3379F32351",
+      "bytes": 68800
+    },
+    "RuntimeAssets/ErangelDoors-v1.txt": {
+      "sha256": "8A916777322C6A144A094A10E2E694AB6FD1E058442B0DC62541634689AFF66F",
+      "bytes": 440969
+    },
+    "RuntimeAssets/ErangelDoors-v2.txt": {
+      "sha256": "199BDD6126699E5E6BB2623F3C7F4E191B1F2CC7B9252F1EC754DAD2956C0651",
+      "bytes": 571896
+    },
+    "RuntimeAssets/ErangelLootCollision-v1.bin": {
+      "sha256": "727C0B3CBA3E8BE30039D3B7E04649E43B548457ABEB09BBD4CD1D7A1E6DF3C7",
+      "bytes": 4947656
+    },
+    "RuntimeAssets/ErangelMap-v1.txt": {
+      "sha256": "01A0170D22828FB7D2A566EED5DC950FE9C1CF093344C1CFFFBE1DDE9E5CDAC8",
+      "bytes": 880046
+    },
+    "RuntimeAssets/ErangelTerrain-v2.bin": {
+      "sha256": "10C4CACA6F157BBAC50985D9E32B76227407E839F4E73DBF5B0708672F894E27",
+      "bytes": 991248
+    },
+    "RuntimeAssets/ErangelTerrain-v3.bin": {
+      "sha256": "7C2EDB9418FFB0D3AB5AED3C30216E4A8FBDDA082E86950E9C22D28F2FC2257E",
+      "bytes": 33035270
+    },
+    "RuntimeAssets/ErangelThrowableCollision-v1.bin": {
+      "sha256": "B974DDBFE8FB390B180BEA9410155A42135A77E9CDCCD76DDFF02191BFD648ED",
+      "bytes": 13985220
+    },
+    "RuntimeAssets/ErangelWeaponCollision-v1.bin": {
+      "sha256": "47A5CF4B2CAA9D8704126BB8E1C1D910054138BA4BE7D17DE9EABCB00D8B3D54",
+      "bytes": 78716
+    },
+    "Stop-Erangel.cmd": {
+      "sha256": "A13B27B1CB9BA9065987A96AD816FEA4DEA19EE66CB9C864637AD5AB7A58ED6C",
+      "bytes": 243
+    },
+    "VERIFICATION.txt": {
+      "sha256": "C74BB4F08B4DD76A009E04D7309EF7C336BE0BBEF73D76003CB588705EF451A1",
+      "bytes": 1397
+    },
+    "lan-port.txt": {
+      "sha256": "1C9E778EE778AD10B60F25E458D95FDD37BB079A7E5799EE83C4AEE6BA629302",
+      "bytes": 5
+    },
+    "native/TrainingMain.cpp": {
+      "sha256": "60ED860262D01F256941354D6F95911097177E04F68651400E66CDE1FE385A18",
+      "bytes": 15467
+    },
+    "native/src/core/AimGeometryWatch.h": {
+      "sha256": "4861B1DDCAFADDB7FC93E8D2D63B879BD468AC5A531CDD077592A5920A5992C5",
+      "bytes": 7587
+    },
+    "native/src/core/AimTargetWatch.h": {
+      "sha256": "4D9588036BC9E21A8D6946FB5F6588607D2C114CD6C92C46512DFD6227F3CA7D",
+      "bytes": 2460
+    },
+    "native/src/core/Log.cpp": {
+      "sha256": "E8AA90669FCA77299CBC493EE8D5B11F6A3316E6DA981D1F98DA530FDB6A67C2",
+      "bytes": 8750
+    },
+    "native/src/core/Log.h": {
+      "sha256": "DC67B7668DB428017C80FF6E9884061DCFC3F6F9F908ACFBC76A83334604F84A",
+      "bytes": 886
+    },
+    "native/src/core/PlayerWatch.h": {
+      "sha256": "397E3B89F8E9D03AD45E8FD9D3E3FD9685EFC2FEF76BE3284A4DF4E3117F7ACC",
+      "bytes": 12846
+    },
+    "native/src/core/WeaponBehaviorConfig.h": {
+      "sha256": "DD910697C9C0C017278C9F2211432D55B84B854DFF0C7D7A053D04AC22825711",
+      "bytes": 1006
+    },
+    "native/src/core/WeaponBehaviorWatch.h": {
+      "sha256": "48484DE7109B40A9377BFF3F252AA402A20869D8A7E06FCEB5DB7AB43C4D4D67",
+      "bytes": 6222
+    },
+    "native/src/game/BattleRoyaleRound.cpp": {
+      "sha256": "4911C8333CF7B9F51DFF08A027324B7A0F0EB8345BC3F0B52CD72A495402148B",
+      "bytes": 25464
+    },
+    "native/src/game/BattleRoyaleRound.h": {
+      "sha256": "C172E4983E31A3873D25DA9E5A065C3A33DFE026527FD73A48D919C9987798F2",
+      "bytes": 7114
+    },
+    "native/src/game/BodiePlacedItems.inc": {
+      "sha256": "BB231FF6F073437C48933CD51D2A3B974904070626D275C16A41E67D9064E0DF",
+      "bytes": 10800
+    },
+    "native/src/game/BodieTeamRules.h": {
+      "sha256": "896BEB175CDB107949B8B5AFA5847A0E9EE3692B6C9A87CC85EB0DC3420AA132",
+      "bytes": 5366
+    },
+    "native/src/game/BotCover.h": {
+      "sha256": "F54850F010992F3499880F6FE0A67270F2D193191A54887662F1F0AD0453BD20",
+      "bytes": 943
+    },
+    "native/src/game/BulletImpactAdmission.h": {
+      "sha256": "DC35406C78B64736B9061C23E4E01A06D9FBCFD1A010E192CAFC985AD0F9A159",
+      "bytes": 2566
+    },
+    "native/src/game/BulletImpactMaterials.h": {
+      "sha256": "BA652AF314DD488EF43F134FB253FA6B700E7AC9297A633C83F494C290D87E8D",
+      "bytes": 3154
+    },
+    "native/src/game/BulletImpactWire.h": {
+      "sha256": "445DAB89FD6740DABF7AFE9DE04F822C4CBAB2746ACBAA8B5692EBF44A57FB92",
+      "bytes": 4156
+    },
+    "native/src/game/BulletImpactWorldPackages.h": {
+      "sha256": "6FE2F16C0B97BDE1943FBF74BF6F030D18DD695D49DC5846F46FB8FA5E2E79A8",
+      "bytes": 75461
+    },
+    "native/src/game/BulletWaterSurface.h": {
+      "sha256": "87AC222BBBF382F1A4C81C0097BCB6FFC94358C347962AFB94E0BE5BE080D4B5",
+      "bytes": 3575
+    },
+    "native/src/game/EquipmentDurability.h": {
+      "sha256": "86F6615004286400FA6EDCD3E61FA0DD05A0710E88078B55FE07A8D88B559583",
+      "bytes": 456
+    },
+    "native/src/game/ErangelBattleRoyale.h": {
+      "sha256": "ED1F747BEA1B7F8E4D16F226351048C1691419E996EC737F2070E83BF7422381",
+      "bytes": 15629
+    },
+    "native/src/game/ErangelBotHitHistory.h": {
+      "sha256": "39D61AB47603029EE35A1BBCDA6EABBE8CD8960AD8EBD4BBBBD1E71E092A4BF4",
+      "bytes": 4960
+    },
+    "native/src/game/ErangelBotLoadout.h": {
+      "sha256": "6DE61536E589C5BC13642B04C547A405628833B1DCB75B00F9568A506A140E7F",
+      "bytes": 5067
+    },
+    "native/src/game/ErangelBotObstacles.h": {
+      "sha256": "86379ACE094E22A248925CF3B726CF8E0D180CA661436D5EBBB5565C8B5CE8B5",
+      "bytes": 809673
+    },
+    "native/src/game/ErangelBotPopulation.h": {
+      "sha256": "24C654D3760E6636AB49ABFB828AD4BD4967BB84804365FEA9809074392FCF56",
+      "bytes": 83913
+    },
+    "native/src/game/ErangelBotTerrain.h": {
+      "sha256": "A2B3478A4ED5C809D5FA6EFB4B28F793E4440A8DF654F9D116CB51FF994DC479",
+      "bytes": 20287
+    },
+    "native/src/game/ErangelCanopyWire.h": {
+      "sha256": "6DCF630EECC22D50CB398D237ABF3A1898E61878D7B05768B537C21E8AAE5D01",
+      "bytes": 3218
+    },
+    "native/src/game/ErangelDoors.h": {
+      "sha256": "26241295C52B90F0666B22C0E51B2339F35F6C0BB4BEB6AB5F2C3BD3E2E3FDF8",
+      "bytes": 3102
+    },
+    "native/src/game/ErangelEntryTicket.h": {
+      "sha256": "7EBAB6FD753B8E68A7FA08997D18572EE718FD57438FE9AE811812F97A1AC26E",
+      "bytes": 3761
+    },
+    "native/src/game/ErangelFire.h": {
+      "sha256": "1901C073CECCB413A881CADCADA89B3390F9C52DE9C1ECC2ECEB8AEFE34C9A0E",
+      "bytes": 3208
+    },
+    "native/src/game/ErangelGroundLoot.h": {
+      "sha256": "57E6A6D089AF5F66FF32565F01D39DCD6BC34118B3F28156B707C5517671BCA7",
+      "bytes": 26325
+    },
+    "native/src/game/ErangelHumanHitValidation.h": {
+      "sha256": "6171996E228D69FECD393AC665423AF57AC3583579D110A8B7A7BE5A3E264A27",
+      "bytes": 10510
+    },
+    "native/src/game/ErangelLateJoinConfig.h": {
+      "sha256": "671CB92140E802A0E180096A7D8AF53A68027A7DEA7A80E38D168E8E0040CA04",
+      "bytes": 1879
+    },
+    "native/src/game/ErangelMapData.h": {
+      "sha256": "9490E777CEDDA15634C507995CB9FF9C4F4C9D97FB6CCCEAB75212A141E77474",
+      "bytes": 6396
+    },
+    "native/src/game/ErangelNativeTerrain.h": {
+      "sha256": "1E6D2ACB9DDE6DD0294751FF25B17CD97368A528A49D3D1DFD34CB00F7709F74",
+      "bytes": 4204
+    },
+    "native/src/game/ErangelObserverMap.h": {
+      "sha256": "4A7CD4EEAE6608AEAF75C4BC4554AA983FDB8F253BD966AA4023DA417FA75C00",
+      "bytes": 4189
+    },
+    "native/src/game/ErangelObserverPresentation.h": {
+      "sha256": "D8C25A22B579259B8E2181C513F634DC7230422DCB2CFD1EF8251BB8162C6079",
+      "bytes": 1738
+    },
+    "native/src/game/ErangelPeerVisibility.h": {
+      "sha256": "27A66706B24DE60B80D343423915BDCF1FE85E68B9D82FD69C0FD6AAA1A6CE3F",
+      "bytes": 2290
+    },
+    "native/src/game/ErangelPreparationItems.h": {
+      "sha256": "1D00452313A534028BAED55A9460D676558DB58B5CDC741ED35AE8D80A31A2B1",
+      "bytes": 13394
+    },
+    "native/src/game/ErangelPreparationRunway.inc": {
+      "sha256": "F789A3D8F05481CEABD67F8A4EE70B70B843F1DF960A4E9D6D6E5EE2BF42F337",
+      "bytes": 9951
+    },
+    "native/src/game/ErangelPreparationTerrain.h": {
+      "sha256": "DAD265E40F088591E7A537E830B81BE7489279927F64644A133C96A9994116C2",
+      "bytes": 3967
+    },
+    "native/src/game/ErangelRemoteDescentWire.h": {
+      "sha256": "297C2368E47949AECDF0A3117FCC78C132009D3BA23E3A29611A158253958740",
+      "bytes": 1639
+    },
+    "native/src/game/ErangelRemoteMotion.h": {
+      "sha256": "E0021AEB2B31427F9375A599EA7E14BC41A66E591746008A96D37AD5F2D96186",
+      "bytes": 910
+    },
+    "native/src/game/ErangelSupplyDrops.h": {
+      "sha256": "19B60D98DCDDF6CAA232734F1D5E21687C40A6894A02FF342B80ADBFE2C1F63C",
+      "bytes": 8629
+    },
+    "native/src/game/ErangelSupplyWire.h": {
+      "sha256": "3A0152415CBE951C14D23D0900DF0A9D1ACF5B411AB9DA330B6996C24680EA3D",
+      "bytes": 1188
+    },
+    "native/src/game/ErangelThrowableCollision.h": {
+      "sha256": "7E51F031F5263DE38C15F8267867F6E6C1E37080D92CF17B3368BFB5CDBE3353",
+      "bytes": 17236
+    },
+    "native/src/game/ErangelVehicleCollision.h": {
+      "sha256": "5F55E1C85F395E0E6CECE4BFE637B2E2F08194E1B6ABE243153DFA62552AB557",
+      "bytes": 16178
+    },
+    "native/src/game/ErangelVehicleMovementBase.h": {
+      "sha256": "37E44673CABEF1045CDC3D1C97C4BB90616D6BFFC30051F01756C0B674594FCD",
+      "bytes": 1657
+    },
+    "native/src/game/ErangelVehicleState.h": {
+      "sha256": "3DF7FBB1E31C08EF274057F0839DB849BD114EAA58BEC71EAA2A805712BE54F0",
+      "bytes": 25960
+    },
+    "native/src/game/FfaClockWire.h": {
+      "sha256": "5E0B1896C61E3E84327664FB389DD6F6302A7B33EE6A2683053387FAAD1D6E8D",
+      "bytes": 3243
+    },
+    "native/src/game/FfaDamageModel.h": {
+      "sha256": "6291E8B88E09832F29A1BE5D0DCF8BB8149A9A42F9E5CD51692A4CB3A12EAD23",
+      "bytes": 2074
+    },
+    "native/src/game/FfaDamageReference.h": {
+      "sha256": "7678A8E63C93A0B4A56BE272F7D91BC54C07CEF0033B9CF808C94B00D48E4AFF",
+      "bytes": 1484
+    },
+    "native/src/game/FfaDamageWire.h": {
+      "sha256": "1B199CE815AAD4C6ABE35745331DF1B4143EA14AB73C3A5F6DB285F7958A9E47",
+      "bytes": 5669
+    },
+    "native/src/game/FfaDeathBoxLoot.h": {
+      "sha256": "A7A034D24E313116A4DBB9A9E5D584A68334E88EC87FCD7E6DAFCEF444667E97",
+      "bytes": 3614
+    },
+    "native/src/game/FfaDeathBoxMovement.h": {
+      "sha256": "190F3F046E136ACC4B0022F872B3758D8D005228FC7245EA8FDA666CEB3678FF",
+      "bytes": 1663
+    },
+    "native/src/game/FfaFallDamage.h": {
+      "sha256": "BD80CB8BBBC12C972A348F2B3EFD477A188614AF718BE252578A6169435AD9B1",
+      "bytes": 2480
+    },
+    "native/src/game/FfaFatalNoticeWire.h": {
+      "sha256": "8B02B92DC2133B630FBB143EDE620DB1B649A19BD16FCB1FF383056B11932E56",
+      "bytes": 2134
+    },
+    "native/src/game/FfaHitCandidate.h": {
+      "sha256": "611AD308E3F9B4D99554FB284F31617F63C64BE7D541ACAD275F53526F7527C2",
+      "bytes": 7576
+    },
+    "native/src/game/FfaItemNotifyWire.h": {
+      "sha256": "D2A2710E1C8BE98EC89C9043F4685DD531F4537B8B92E07DEF9AB56E58E026EF",
+      "bytes": 1553
+    },
+    "native/src/game/FfaMeleeAttack.h": {
+      "sha256": "F6C792754DCE2EDF8CCDBFEAC480E2472F615FF2DBA4E2BBC435AD77798490EF",
+      "bytes": 1273
+    },
+    "native/src/game/FfaPeekState.h": {
+      "sha256": "2B70E13CD16A52B7F42211E125615AE071747A850A1D28B74785EA9F029B20CF",
+      "bytes": 1977
+    },
+    "native/src/game/FfaPersonalMedals.h": {
+      "sha256": "7921C4ECD953FD44B57960C28BCD2F4ED9D75504798950FED24AD430E487A90C",
+      "bytes": 1332
+    },
+    "native/src/game/FfaRemoteCombatWire.h": {
+      "sha256": "3331AB9E1234D5E1E4C6A4FCF06D0CE720F4437703C7FE8117B4C7196B33EC96",
+      "bytes": 6831
+    },
+    "native/src/game/FfaRemoteMotion.h": {
+      "sha256": "83413DA50BDB7E3AC720D9F60218744106D301D68886CD4514A258801D72B5D8",
+      "bytes": 2423
+    },
+    "native/src/game/FfaRemoteWeaponWire.h": {
+      "sha256": "8F83AAA61DF1771C5E0B244E745235836491C39D0B41AE69C75D058F4381ACE8",
+      "bytes": 1737
+    },
+    "native/src/game/FfaReportedHits.h": {
+      "sha256": "D34EA99648D9AE20D7B5F1DDB692F5F536C662CE5421BD02F4704499A57A7343",
+      "bytes": 4772
+    },
+    "native/src/game/FfaRoundRules.h": {
+      "sha256": "761729714EE31A07DCEC62887C66903EBF1416DF72BE27F02344DB7FCF76D226",
+      "bytes": 320
+    },
+    "native/src/game/FfaScoreProbe.h": {
+      "sha256": "F8D5A187FF76F8AAE2BEC60AAE531E626CF0BE6C8DA4B05C8AEDB0A544F5CA78",
+      "bytes": 789
+    },
+    "native/src/game/FfaSharedDrops.h": {
+      "sha256": "83DE0171E7F6199AC0746F9DABECA44F89A36F84053D3B8A946BA63633418F00",
+      "bytes": 1992
+    },
+    "native/src/game/FfaWeaponDamageData.h": {
+      "sha256": "935931D494D87692256C4CDD32DE7A4B6B0E7BD9EDFBFE8D32B175FB1658533A",
+      "bytes": 5775
+    },
+    "native/src/game/InventoryWire.h": {
+      "sha256": "9B518EF4326638AF0D3EC6E5529BB12F301CBE4EFCE8993A4A9505C7AB8CF182",
+      "bytes": 6692
+    },
+    "native/src/game/LoginFlow.cpp": {
+      "sha256": "50CF2476F88111725D3AFB05C8331251B743CE8D81F65761318A9BFCC104B286",
+      "bytes": 14116
+    },
+    "native/src/game/LoginFlow.h": {
+      "sha256": "1599BF6F86918E6E86C257E17C149AB0D553C0FBBB896A8CEE1BF4F557DCA373",
+      "bytes": 11478
+    },
+    "native/src/game/MagazineCapacityBonuses.h": {
+      "sha256": "E893AACD54996075D225E1EC1BC2277F9374FA526983AAC569400E831DABD6EC",
+      "bytes": 2098
+    },
+    "native/src/game/MagazineReloadRates.h": {
+      "sha256": "2CA82E65827315E2B0682F65AD5B71A4A265957F6D08647A68F9A99A026C74A7",
+      "bytes": 1060
+    },
+    "native/src/game/MatchCatalog.h": {
+      "sha256": "F6E129A326D277996F5B2D1CB870B9AF26ED71C3A4EF5D3BCFE1E999065B416D",
+      "bytes": 806
+    },
+    "native/src/game/MatchHost.cpp": {
+      "sha256": "1E60E962CE5BF88230BA8A67EBEC9A8E24DC08173BEC175923741FDC7BF89A1A",
+      "bytes": 349413
+    },
+    "native/src/game/MatchHost.h": {
+      "sha256": "F01603972FF03DF78E23B1BC3DAC6464246C01A0188FAD8BF297A9331FED4D9B",
+      "bytes": 24159
+    },
+    "native/src/game/MatchWardrobe.h": {
+      "sha256": "7EA33E09CA8BD961ED2FFC0F626DAF791C43A1DFA184BE2C06E8B3E8DDE355CC",
+      "bytes": 2396
+    },
+    "native/src/game/MatchWeaponSkins.h": {
+      "sha256": "54F29C0ACE558AC1F0CAEEBD9771236BEAC3B1CAEC2FD12F7DE06551D67DF492",
+      "bytes": 1949
+    },
+    "native/src/game/NativeControllerStartupWire.h": {
+      "sha256": "655D6AC44EE8C5D35DCD01ADDCB0801448E5B96F577FD6B8ED9337C17B43800B",
+      "bytes": 1270
+    },
+    "native/src/game/NativeTrainingStartup.h": {
+      "sha256": "B4582C400FDA4C60E2803B28191F23E1357B103E108D717FFCC93F6654956280",
+      "bytes": 183716
+    },
+    "native/src/game/PeriverkaBotDifficulty.h": {
+      "sha256": "773FD6AB73B79FC9DF8CE6A4C0D7031C07B7053547724297A2C965670E1D6945",
+      "bytes": 8462
+    },
+    "native/src/game/PeriverkaBotNavigation.h": {
+      "sha256": "91D201845AA4F7B4A6208A8A8ACE80E174FDF59201721703ADF77B7EF91C6703",
+      "bytes": 12550
+    },
+    "native/src/game/PeriverkaMovementBase.h": {
+      "sha256": "E4BBA882DC687FA1D776E01B911B03181609FE6DBA361C8AA977523077B02D0E",
+      "bytes": 1225
+    },
+    "native/src/game/PeriverkaMovementBaseData.h": {
+      "sha256": "4CC9B8E029FA9B7600E872B264B8DFAECB60A64AD175101195E9505C8C658FB9",
+      "bytes": 26160
+    },
+    "native/src/game/PeriverkaRandomItemData.h": {
+      "sha256": "1B22D69E0EC69C9EFABDDF16F2DB01CA7D0387BFE984B7B573E398C29BAFA8B7",
+      "bytes": 38344
+    },
+    "native/src/game/PeriverkaRandomLootProbe.h": {
+      "sha256": "B0EC022C30B7A8CA4A582869E10192803330CF8199214E5EC81B0FC770BDC9C1",
+      "bytes": 4908
+    },
+    "native/src/game/PeriverkaReadyArea.h": {
+      "sha256": "443FBCE6257B3EF3F5C941E708F08CA4B2CAEF1B6CA06777DF2493661521C605",
+      "bytes": 479
+    },
+    "native/src/game/PeriverkaSchoolItems.inc": {
+      "sha256": "404D781CC8EF3BACF63A351822142CB24AA1FCA67FB3FB99EAB4932510B5A029",
+      "bytes": 13678
+    },
+    "native/src/game/PeriverkaSpawns.h": {
+      "sha256": "74920D5CC7114A709B8B20D86397FF7B8F379C2551AE3A7939E6FDEDF517C1CF",
+      "bytes": 6634
+    },
+    "native/src/game/Replication.cpp": {
+      "sha256": "72CDCF6071A3D8047EAA7587BEB946228DF61363F55BBBF4F009327FEBC50B44",
+      "bytes": 17958
+    },
+    "native/src/game/Replication.h": {
+      "sha256": "A54343B67EE56853BD1DB90263871DBA8479D44229A6AC475CCF1AF5A118F3D1",
+      "bytes": 12788
+    },
+    "native/src/game/ReplicationCapture.h": {
+      "sha256": "7BC1217467A4C48AC17D864559647BB949D1B6AF5E52540A6F9F6CD83072370D",
+      "bytes": 8481
+    },
+    "native/src/game/ShellReloadDurations.h": {
+      "sha256": "9D345D6D6658461793A06737649BEA464C2619593CEF22F7F00FA1D1083B8600",
+      "bytes": 730
+    },
+    "native/src/game/TerrainRecovery.h": {
+      "sha256": "36D4ABEEA28120D805084BDA7E9FF76844CE33629FD426437395F451A8D95E47",
+      "bytes": 1287
+    },
+    "native/src/game/TrainingAttachmentCompatibility.h": {
+      "sha256": "FF26C240D65EBFE5D97ECDF1A5A574FD79CD4685C607F645B2D883E0A9A540AC",
+      "bytes": 7817
+    },
+    "native/src/game/TrainingAvatarWire.h": {
+      "sha256": "A3539E4F0FCDC250AC0B4BC041AB0055643CEF3C7B02A2AEF55FCE258DE7490E",
+      "bytes": 5147
+    },
+    "native/src/game/TrainingBotAppearance.h": {
+      "sha256": "8E767CFB23227AEC2A4FBAD556AC62FE106E687A0CF7F3CF40CAF3E019E4C657",
+      "bytes": 1585
+    },
+    "native/src/game/TrainingBurnState.h": {
+      "sha256": "061EB4E9D222149A65A1C802E43F1BDEF4DECF291342D6C8C87AAB6ED3B759DC",
+      "bytes": 1175
+    },
+    "native/src/game/TrainingCapacity.h": {
+      "sha256": "3FD623DAB52B8CFE257D40BA0242D877EF0EB2F5FDC646780998A55C5D66157B",
+      "bytes": 864
+    },
+    "native/src/game/TrainingCapsuleCollision.h": {
+      "sha256": "30F4D520CC9C554AE4F555FF38D3B2358B294A00A1CEFE4F733EE9FC2A18121B",
+      "bytes": 1729
+    },
+    "native/src/game/TrainingCapsuleSweep.h": {
+      "sha256": "D699367A989D7F18BD9A6242245EB37FE13AC683BB3F1A5ABC23CBAC88A21E68",
+      "bytes": 2118
+    },
+    "native/src/game/TrainingCapsuleVisibility.h": {
+      "sha256": "2AF57C7A6ECEA96E42BEFB88FE2AD7AF9492AF1B45B300C6BABFC761CE61AE20",
+      "bytes": 652
+    },
+    "native/src/game/TrainingConsumableMovement.h": {
+      "sha256": "695B0AF6AE635A9E786A7AABB88F9C6EA5E1DD61EBBA87BA0C6EFA59D29A6EC8",
+      "bytes": 501
+    },
+    "native/src/game/TrainingDropWire.h": {
+      "sha256": "539EE377FC62D202D472FF45B6C7B2B77DF43819EB90CACAF49B8267BA89E6C4",
+      "bytes": 1077
+    },
+    "native/src/game/TrainingFallDamage.h": {
+      "sha256": "E5D8112E0F951D501E85E36E5DF8D382CEBAB73AA70A3DB2EB00411C10C5B116",
+      "bytes": 1036
+    },
+    "native/src/game/TrainingFlashCurve.h": {
+      "sha256": "05CD2C7C985B3D004223EB8BF9B5C3FF70836245B91583BD0259C1874B45F7A9",
+      "bytes": 1161
+    },
+    "native/src/game/TrainingGrenadeDamage.h": {
+      "sha256": "BA6AA17EB9070F695CD348AE01740B05EF71BED1977CAF2FB16183DFEF0D686F",
+      "bytes": 879
+    },
+    "native/src/game/TrainingGrenadeDefaults.h": {
+      "sha256": "D068AFB313DA3EAC51C1C8ACE5A958DB3C3ABFA0884CEA92314DECA1AD73226C",
+      "bytes": 1328
+    },
+    "native/src/game/TrainingGrenadeLaunch.h": {
+      "sha256": "3B805F252A8B4766AB873700051630502B82C541A76004CA5351AE048C57609A",
+      "bytes": 1086
+    },
+    "native/src/game/TrainingHealth.h": {
+      "sha256": "B18C67A1A3AD340B2E78652CC382CAA7B92728274016B45081038691AD94552A",
+      "bytes": 1471
+    },
+    "native/src/game/TrainingHeightfield.h": {
+      "sha256": "752129A0FA0CB6F43299A6DD51279C2DF679C0D88251E154E41E7EF862BF93E3",
+      "bytes": 5875
+    },
+    "native/src/game/TrainingItemCatalog.h": {
+      "sha256": "0D195A55EAEB677E31ED1C8779D43B4674AA585F3B7FEC6E8852E78689B6839F",
+      "bytes": 8709
+    },
+    "native/src/game/TrainingItemDefinitions.h": {
+      "sha256": "54640D9E53B45B6E2820B1151D01BF3097F646E72A41D6723A04830FD3A5BF31",
+      "bytes": 25544
+    },
+    "native/src/game/TrainingItemSounds.h": {
+      "sha256": "3EB850FE076ECEA96473A10CD68D46A465B31F08AE450967557F81405E895093",
+      "bytes": 16307
+    },
+    "native/src/game/TrainingMolotovDefaults.h": {
+      "sha256": "712F8D72C189581127F9CACE2A7BAC4CB2ADFEFE6DAB100F66C1DAF3EB8CCD83",
+      "bytes": 362
+    },
+    "native/src/game/TrainingMovementWire.h": {
+      "sha256": "DA8A0D0719F035802062C0FD25A14AE1C3C3C5475CECE4CDA9257BA91BDFDF54",
+      "bytes": 5907
+    },
+    "native/src/game/TrainingPickupWire.h": {
+      "sha256": "41AFE11DC9A00E4FDFF80DC4CE2C63EC814731BA6B4660887733ABB251198690",
+      "bytes": 1170
+    },
+    "native/src/game/TrainingProjectileMotion.h": {
+      "sha256": "C372F74F305379BB6C2D06043513EF877C13D36687BABD410294D783BB3DF8A9",
+      "bytes": 4321
+    },
+    "native/src/game/TrainingReload.h": {
+      "sha256": "D1EE9D0D73077F92A0114DCA0FA795FFB7715DD01D8B708F8000A45888990499",
+      "bytes": 1784
+    },
+    "native/src/game/TrainingRepMovementWire.h": {
+      "sha256": "F1BE6E796493F6A7D3C640FB64EB1FC1BEC3DCAFCD8328423176C68D4AF281FF",
+      "bytes": 2218
+    },
+    "native/src/game/TrainingRifles.h": {
+      "sha256": "E17C8D26C14C42ED37285DF2084825CA3C60D897D28C63F4A7CA7C6F13060603",
+      "bytes": 9719
+    },
+    "native/src/game/TrainingSceneCollision.h": {
+      "sha256": "35AA4A03429054AA40627F68DDEAEDA15C3DE873E0DDA15180406E8E87E9F0BE",
+      "bytes": 3898
+    },
+    "native/src/game/TrainingSkillWire.h": {
+      "sha256": "B2054BB825A0FA15ADB09E74E245C5A6313E140F7BE50FE0FD2DA2B4589372F5",
+      "bytes": 2343
+    },
+    "native/src/game/TrainingSphereSweep.h": {
+      "sha256": "C0AFF9E75AB2725CC4BE8296772080BCFAF70A70881B83C89E27ADC1D0272D77",
+      "bytes": 4378
+    },
+    "native/src/game/TrainingStaticCollision.h": {
+      "sha256": "327D886EA1B3FA5E668E80EE56822E65DF018E5A40F2814B15F166D0D6D81408",
+      "bytes": 4596
+    },
+    "native/src/game/TrainingSwimTransition.h": {
+      "sha256": "FEAB19F43B7CA8A54E02470CA44F4628740738AF4A25F4FA66683AA55BA60C14",
+      "bytes": 4626
+    },
+    "native/src/game/TrainingTriangleCollision.h": {
+      "sha256": "CBE614A2590414ECEB0019055ABB7090BDFC3DAE824E09EF13FA05F9CBDE0408",
+      "bytes": 5236
+    },
+    "native/src/game/TrainingUseWire.h": {
+      "sha256": "667158C9C50E2E75DBC30890DD114BFAA0EAF2FB873219D3704C322F62855FBC",
+      "bytes": 6773
+    },
+    "native/src/game/TrainingVaultWire.h": {
+      "sha256": "73FD782370D558CE942DAE5ED75EAD1ABF6729554A1ABA32208BDD199035CAD2",
+      "bytes": 2516
+    },
+    "native/src/game/TrainingVehicleDamage.h": {
+      "sha256": "FB8EB0CE3D4E3B85807AA1C18F1F6153FE196B177CF4F14535C7574F7E089685",
+      "bytes": 6126
+    },
+    "native/src/game/TrainingVehicleMovementWire.h": {
+      "sha256": "0D3567D1113A3A463378FF130D06802D918721251548D57031B22030B7891FD4",
+      "bytes": 2035
+    },
+    "native/src/game/TrainingVehicleSeatWire.h": {
+      "sha256": "6882467569634D4637D598151AB353701479A34AAFB842F88BA62806423AFB26",
+      "bytes": 1533
+    },
+    "native/src/game/TrainingWater.h": {
+      "sha256": "0988F6CEB0A1B6A7BAC9727BF01F49892D7D0C927CF673E47E36644E8B2E86FB",
+      "bytes": 562
+    },
+    "native/src/game/TrainingWorldPickupWire.h": {
+      "sha256": "3BA7070B64C4520599E778AD6ADCAE984BCF7166319C39FCB2E8532F20799701",
+      "bytes": 10454
+    },
+    "native/src/game/VehicleCoast.h": {
+      "sha256": "9C70C29AACE38D134D46DF4C5FADDB9D54F50A83352657C30CD993079B2BDFFE",
+      "bytes": 1681
+    },
+    "native/src/game/VehicleControlState.h": {
+      "sha256": "9D24F913971B72AA9BE2292C8FC34C68C998F84BD8343806B3A745708DC7F3B2",
+      "bytes": 983
+    },
+    "native/src/game/VehicleExplosionDamage.h": {
+      "sha256": "01DEC1BB8DD00BF8D892213CE9BE6D4D94093E7E9A23CFBA42D53E7045139BB3",
+      "bytes": 2333
+    },
+    "native/src/game/VehicleHitValidation.h": {
+      "sha256": "7A558A867487DCF48CA8218625D19F852FDED732790F9881FD79F0B16AE88A9D",
+      "bytes": 9514
+    },
+    "native/src/game/WeaponReloadDurations.h": {
+      "sha256": "182972B190A0195B52723596278C67126AC6D9C3E05DFE8F06C4353173FFE7D7",
+      "bytes": 3313
+    },
+    "native/src/game/WeaponShotIntervals.h": {
+      "sha256": "6F4CAF282EAF28194E3600D4435F14238B0CD99417822856E4F497BE2FBD84CD",
+      "bytes": 2091
+    },
+    "native/src/game/WeaponSkinCatalog.h": {
+      "sha256": "BB455E2042B14F01AFC2DFAD93A1E85CCDD68696E9F39BD84CA14FF7C2CFA497",
+      "bytes": 2702
+    },
+    "native/src/game/WeaponWire.h": {
+      "sha256": "B5F420FB804AC2581D1B774DAE7DE985745BE0A1F3E8281463135F7EE2180FFE",
+      "bytes": 8660
+    },
+    "native/src/net/BulletImpactReplication.inl": {
+      "sha256": "137B7C0FEDA3AB23CA1446A7D376560296D9F5111DDD7162EA643F2FC0DBCE2B",
+      "bytes": 14329
+    },
+    "native/src/net/ErangelVehicleReplication.inl": {
+      "sha256": "3F4C95C0FAB16B3C980EF43F8DE1DAE0AD70D0B4228CB501FFDB7BBB0E2D29A7",
+      "bytes": 49903
+    },
+    "native/src/net/LanNetworkPolicy.h": {
+      "sha256": "E78327680775F5C4ABE3083F3FE5CF46D07695B65E831D0554ECB4419D4EBAA2",
+      "bytes": 3594
+    },
+    "native/src/net/NetObjectIds.h": {
+      "sha256": "7ECA8137F93234130D72A5297CB5C806EEDD6E5428198493234E8BDAB58D8CF7",
+      "bytes": 3006
+    },
+    "native/src/net/ObjectReferenceWire.h": {
+      "sha256": "644D71BDD04B4F62EAEE6DBCEEEA51988B0EEC66E389438EA5726FD8FE8D21E9",
+      "bytes": 1092
+    },
+    "native/src/net/ReliableAckBarrier.h": {
+      "sha256": "C49567D89553583FEE81C7943497E7775789E4F26340645F2B9DA8076F7738E7",
+      "bytes": 853
+    },
+    "native/src/net/ReliablePartialBunch.h": {
+      "sha256": "50186E8FF138EB98D687EA83669C8ED6D0681E65E8214BA613029C52BA9D68A7",
+      "bytes": 1561
+    },
+    "native/src/net/StatelessConnect.cpp": {
+      "sha256": "E961A1AD7A117CF052B86A86FD2244AF392516C0474E754281DBE6985FD3DC87",
+      "bytes": 11555
+    },
+    "native/src/net/StatelessConnect.h": {
+      "sha256": "BB3E49D33CF5DC9A6B18B02BE0749DB234D575009A7C85D0A3BD93B0B1BBD5E1",
+      "bytes": 3810
+    },
+    "native/src/net/UdpServer.cpp": {
+      "sha256": "94381DD2E6B9060DC906704539B79B070962EE1D057A9AE97677E3E507A3F862",
+      "bytes": 4631
+    },
+    "native/src/net/UdpServer.h": {
+      "sha256": "E11EB3E4BF84F713B1A9F792AE6C01B6DD4188490B2FBB92097D524E86CB4FE0",
+      "bytes": 1365
+    },
+    "native/src/net/UeBitStream.cpp": {
+      "sha256": "367AB44DC87E424ADD2786915D2CDFA4CB401728ACB7B35076567BE349079EC2",
+      "bytes": 7890
+    },
+    "native/src/net/UeBitStream.h": {
+      "sha256": "7E842EFC0CD5E7FE3155874AEF778E6D2E7D3D5D80B16266F2627460ED0CF132",
+      "bytes": 3447
+    },
+    "native/src/net/UeNetConnection.cpp": {
+      "sha256": "B400E7AFD09D8EAC7EEF8E75C55E52F332A2E6AD0AFFFB3C943B6942D398977B",
+      "bytes": 501859
+    },
+    "native/src/net/UeNetConnection.h": {
+      "sha256": "8FF931E28620A414548E68C794396CC4C3842A62A1C15E5BB87009C81C8E5FA7",
+      "bytes": 67196
+    }
+  }
+}
