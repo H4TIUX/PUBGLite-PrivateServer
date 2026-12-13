@@ -15,8 +15,10 @@ if(WIN32)
     # (ws2_32 advapi32 bcrypt) - bcrypt/ws2_32 are no longer used by the sources but stay
     # linked so the original Windows scripts keep working unchanged.
     add_compile_options(/O2 /MT /W4 /EHsc /utf-8)
+    add_compile_definitions(NOMINMAX WIN32_LEAN_AND_MEAN)
 else()
-    add_compile_options(-O2 -Wall -Wextra -Wno-unused-parameter)
+    # char is unsigned by default on ARM; the sources were written for x86.
+    add_compile_options(-O2 -Wall -Wextra -Wno-unused-parameter -fsigned-char)
     find_package(Threads REQUIRED)
 endif()
 
