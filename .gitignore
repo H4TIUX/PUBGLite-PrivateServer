@@ -1,0 +1,12 @@
+build/
+build-cmake/
+State/
+*.o
+build-temp/
+bin/
+bin-staging/
+Join-Erangel.exe
+*.obj
+# Boost headers that Build.ps1 looks for inside the repository
+external/boost/
+deps/boost/

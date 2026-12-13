@@ -1,5 +1,4 @@
-#include <winsock2.h>
-#include <ws2tcpip.h>
+#include "host/Host.h"
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
@@ -10,18 +9,37 @@
 
 #include "core/Log.h"
 #include "game/MatchHost.h"
+#include "net/BoostPlatform.h"
 
 // Dedicated protocol experiment: no game executable, launcher IPC, rendering or DLL injection.
 // READY below describes the UDP listener, not a verified/complete game simulation.
+
 int main(int argc, char** argv) {
+    namespace process = ogbg::process;
+    namespace net = ogbg::net;
     std::string bind = "0.0.0.0";
     unsigned short port = 20191;
     bool managed = false;
     bool erangelBattleRoyale = false;
     bool bodieTeamMatch = false;
+    bool hosted = false;
+    ogbg::host::Settings settings;
     for (int i = 1; i < argc; ++i) {
         const std::string arg = argv[i];
         if (arg == "--training-worker") managed = true;
+        else if (arg == "--config" && i + 1 < argc) {
+            try {
+                settings = ogbg::host::load(argv[++i], [](const char* name, const char* value) {
+                    if (process::setEnvironment(name, value) != 0) throw std::runtime_error("cannot set environment");
+                });
+            } catch (const std::exception& error) {
+                std::fprintf(stderr, "Config: %s\n", error.what());
+                return 2;
+            }
+            hosted = managed = erangelBattleRoyale = true;
+            bind = settings.bind;
+            port = settings.port;
+        }
         else if (arg == "--erangel-br") erangelBattleRoyale = true;
         else if (arg == "--bodie-tdm") bodieTeamMatch = true;
         else if (arg == "--bind" && i + 1 < argc) bind = argv[++i];
@@ -34,47 +52,44 @@ int main(int argc, char** argv) {
         } else { std::fprintf(stderr, "Unknown or incomplete worker argument\n"); return 2; }
     }
     if (!managed) {
-        std::fprintf(stderr, "Use Host-Erangel.cmd to start the LAN match.\n");
+        std::fprintf(stderr, "Use --config server.conf to start the match.\n");
         return 2;
     }
     if (!erangelBattleRoyale || bodieTeamMatch) {
         std::fprintf(stderr, "This build supports Erangel Battle Royale Solo LAN only.\n");
         return 2;
     }
-    if (_putenv_s("LITE_CPP_ERANGEL_REQUIRE_ENTRY_TICKET", "1") != 0) return 3;
+    if (process::setEnvironment("LITE_CPP_ERANGEL_REQUIRE_ENTRY_TICKET", "1") != 0) return 3;
     // This development worker always uses the capture-free native startup.
     // Do not silently fall back to a recorded session when launched without the CMD.
-    if (_putenv_s("LITE_CPP_NATIVE_STARTUP", "full") != 0) {
+    if (process::setEnvironment("LITE_CPP_NATIVE_STARTUP", "full") != 0) {
         std::fprintf(stderr,"Could not enable native Training startup\n");return 3;
     }
     if (erangelBattleRoyale &&
-        (_putenv_s("LITE_CPP_MATCH_ERANGEL_BR", "1") != 0 ||
-         _putenv_s("LITE_CPP_TEST_MAP", "erangel") != 0 ||
-         _putenv_s("LITE_CPP_TEST_ERANGEL", "1") != 0 ||
-         _putenv_s("LITE_CPP_TEST_PERIVERKA_FFA", "") != 0 ||
-         _putenv_s("LITE_CPP_PERIVERKA_CONTINUOUS", "") != 0)) {
+        (process::setEnvironment("LITE_CPP_MATCH_ERANGEL_BR", "1") != 0 ||
+         process::setEnvironment("LITE_CPP_TEST_MAP", "erangel") != 0 ||
+         process::setEnvironment("LITE_CPP_TEST_ERANGEL", "1") != 0 ||
+         process::setEnvironment("LITE_CPP_TEST_PERIVERKA_FFA", "") != 0 ||
+         process::setEnvironment("LITE_CPP_PERIVERKA_CONTINUOUS", "") != 0)) {
         std::fprintf(stderr, "Could not select the Erangel Battle Royale mode.\n");
         return 3;
     }
     if (bodieTeamMatch &&
-        (_putenv_s("LITE_CPP_MATCH_BODIE_TDM", "1") != 0 ||
-         _putenv_s("LITE_CPP_TEST_MAP", "bodie") != 0 ||
-         _putenv_s("LITE_CPP_TEST_PERIVERKA_FFA", "1") != 0 ||
-         _putenv_s("LITE_CPP_PERIVERKA_CONTINUOUS", "1") != 0 ||
-         _putenv_s("LITE_CPP_PERIVERKA_FILL_BOTS", "") != 0 ||
-         _putenv_s("LITE_CPP_PERIVERKA_TEST_BOT_COUNT", "") != 0 ||
-         _putenv_s("LITE_CPP_TEST_FFA_WORLD_LOOT", "") != 0)) {
+        (process::setEnvironment("LITE_CPP_MATCH_BODIE_TDM", "1") != 0 ||
+         process::setEnvironment("LITE_CPP_TEST_MAP", "bodie") != 0 ||
+         process::setEnvironment("LITE_CPP_TEST_PERIVERKA_FFA", "1") != 0 ||
+         process::setEnvironment("LITE_CPP_PERIVERKA_CONTINUOUS", "1") != 0 ||
+         process::setEnvironment("LITE_CPP_PERIVERKA_FILL_BOTS", "") != 0 ||
+         process::setEnvironment("LITE_CPP_PERIVERKA_TEST_BOT_COUNT", "") != 0 ||
+         process::setEnvironment("LITE_CPP_TEST_FFA_WORLD_LOOT", "") != 0)) {
         std::fprintf(stderr, "Could not select the Bodie team deathmatch mode.\n");
         return 3;
     }
-    WSADATA wsa{};
-    if (WSAStartup(MAKEWORD(2, 2), &wsa) != 0) return 4;
     int result = 0;
     {
-        in_addr address{};
-        if (inet_pton(AF_INET, bind.c_str(), &address) != 1) {
+        sockaddr_in address{};
+        if (!net::parseAddress(bind.c_str(), address)) {
             std::fprintf(stderr, "Invalid IPv4 bind address\n");
-            WSACleanup();
             return 2;
         }
         ogbg::log::setMinimumLevel(ogbg::log::Level::Info);
@@ -121,8 +136,12 @@ int main(int argc, char** argv) {
             std::printf("TRAINING_WORKER_READY\n");
             std::fflush(stdout);
             std::string command;
+            if (hosted) {
+                try { ogbg::host::run(settings); }
+                catch (const std::exception& error) { std::fprintf(stderr, "Host: %s\n", error.what()); result = 6; }
+            }
             // The parent owns stdin; EOF also stops the worker if the parent exits unexpectedly.
-            while (std::getline(std::cin, command)) {
+            while (!hosted && std::getline(std::cin, command)) {
                 if (command == "stop") break;
                 if (erangelBattleRoyale && command.rfind("erangel-admission ",0)==0) {
                     std::istringstream query(command.substr(18));
@@ -234,6 +253,5 @@ int main(int argc, char** argv) {
             host.stop();
         }
     }
-    WSACleanup();
     return result;
 }

@@ -668,7 +668,7 @@ bool UeNetConnection::onDatagram(const std::vector<unsigned char>& datagram) {
             if (observerPingPacket_ && ackId == *observerPingPacket_) {
                 const auto elapsed = std::chrono::steady_clock::now() - observerPingSentAt_;
                 const auto milliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(elapsed).count();
-                observerPing_ = static_cast<std::uint8_t>(std::clamp((milliseconds + 2) / 4, 1LL, 255LL));
+                observerPing_ = static_cast<std::uint8_t>(std::clamp<long long>((milliseconds + 2) / 4, 1LL, 255LL));
                 observerPingPacket_.reset();
             }
             if(auto sample=watchSentAt_.find(ackId);sample!=watchSentAt_.end()){
@@ -5016,7 +5016,7 @@ bool UeNetConnection::spawnTrainingGroundItem(std::uint64_t instance,int itemId,
     const auto* definition=game::training::itemDefinition(itemId);
     if(!definition||instance<1003||!trainingHasClientMove_)return false;
     if(consume&&trainingFirstAidPending_&&itemId>=601001&&itemId<=601006&&itemId==trainingHealingItemId_){ogbg::log::info("inventory","drop rejected while item is in use");return false;}
-    const bool enabled=consume?(std::getenv("LITE_CPP_TEST_DROP_ITEMS")||(definition->type==2&&std::getenv("LITE_CPP_TEST_DROP_OPTIC"))):std::getenv("LITE_CPP_TEST_DROP_WORLD_FIXTURE");
+    const bool enabled=consume?(std::getenv("LITE_CPP_TEST_DROP_ITEMS")!=nullptr||(definition->type==2&&std::getenv("LITE_CPP_TEST_DROP_OPTIC")!=nullptr)):std::getenv("LITE_CPP_TEST_DROP_WORLD_FIXTURE")!=nullptr;
     if(!enabled||(!consume&&trainingGroundDropFixtureSent_))return false;
     const auto index64=instance-1003;if(index64>=trainingInventoryLength_||index64>65535)return false;
     const auto index=static_cast<std::uint16_t>(index64);

@@ -149,9 +149,7 @@ ffa::PeriverkaBotNavigation buildFfaBotNavigation(const std::atomic<bool>& cance
 }
 
 std::string peerToString(const sockaddr_in& peer) {
-    char ip[INET_ADDRSTRLEN] = {0};
-    ::inet_ntop(AF_INET, &peer.sin_addr, ip, sizeof(ip));
-    return std::string(ip) + ":" + std::to_string(ntohs(peer.sin_port));
+    return net::addressOf(peer);
 }
 
 std::string hexDump(const std::vector<unsigned char>& payload) {
@@ -4510,7 +4508,7 @@ bool MatchHost::start(const MapEntry& map, const ModeEntry& mode, const std::str
         cancelFfaBotNavigation_.store(false, std::memory_order_relaxed);
         try {
             ffaBotNavigationBuild_ = std::async(std::launch::async, [this] {
-                SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
+                process::lowerThreadPriority();
                 return buildFfaBotNavigation(cancelFfaBotNavigation_);
             });
         } catch (const std::exception& error) {
@@ -4523,7 +4521,7 @@ bool MatchHost::start(const MapEntry& map, const ModeEntry& mode, const std::str
     tickThread_ = std::thread([this] {
         const bool bodieMatch=bodie::enabled();
         while (running_.load()) {
-            Sleep(30);
+            process::sleepFor(std::chrono::milliseconds(30));
             std::lock_guard<std::mutex> lock(mutex_);
             try{recordPlayerWatch();}catch(...){}
             ffa::RoundClock clock{ffaClockOrigin_,0};
@@ -5278,8 +5276,8 @@ bool MatchHost::sendRawTo(const std::string& address, const std::vector<unsigned
 
     sockaddr_in target{};
     target.sin_family = AF_INET;
-    target.sin_addr.s_addr = INADDR_ANY;
-    if (::inet_pton(AF_INET, host.c_str(), &target.sin_addr) != 1) {
+    target.sin_addr.s_addr = net::hostToNetwork32(INADDR_ANY);
+    if (!net::parseAddress(host.c_str(), target)) {
         ogbg::log::warn("match", "not an IPv4 address: " + host);
         return false;
     }
@@ -5288,15 +5286,14 @@ bool MatchHost::sendRawTo(const std::string& address, const std::vector<unsigned
         ogbg::log::warn("match", "bad port in " + address);
         return false;
     }
-    target.sin_port = htons(static_cast<unsigned short>(port));
+    target.sin_port = net::hostToNetwork16(static_cast<unsigned short>(port));
     return sendTo(target, host + ":" + std::to_string(port), bytes);
 }
 
 bool MatchHost::sendTo(const sockaddr_in& target, const std::string& targetText,
                        const std::vector<unsigned char>& bytes) {
     if (!socket_.sendTo(bytes.data(), bytes.size(), target)) {
-        ogbg::log::error("match", "sendto " + targetText + " failed: " +
-                                      std::to_string(WSAGetLastError()));
+        ogbg::log::error("match", "sendto " + targetText + " failed");
         return false;
     }
     if(std::getenv("LITE_CPP_NET_TRACE"))ogbg::log::info("match", "sent " + std::to_string(bytes.size()) + " B to " + targetText +

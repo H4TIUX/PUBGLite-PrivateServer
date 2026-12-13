@@ -14,11 +14,6 @@
 #include <tuple>
 #include <vector>
 
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
-#include <winsock2.h>
-
 #include "game/BodieTeamRules.h"
 #include "game/EquipmentDurability.h"
 #include "game/ErangelBotPopulation.h"
