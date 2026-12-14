@@ -1,0 +1,112 @@
+name: build
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  BOOST_VERSION: '1.90.0'
+  BOOST_SHA256: '9e6bee9ab529fb2b0733049692d57d10a72202af085e553539a05b4204211a6f'
+
+jobs:
+  server:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-amd64,     runner: ubuntu-24.04 }
+          - { name: linux-aarch64,   runner: ubuntu-24.04-arm }
+          - { name: windows-amd64,   runner: windows-2025,   arch: x64 }
+          - { name: windows-aarch64, runner: windows-11-arm, arch: ARM64 }
+    name: server-${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Boost headers
+        run: |
+          curl -fsSL -o boost.tar.xz "https://github.com/boostorg/boost/releases/download/boost-$BOOST_VERSION/boost-$BOOST_VERSION-b2-nodocs.tar.xz"
+          echo "$BOOST_SHA256 *boost.tar.xz" | sha256sum -c
+          cmake -E tar xf boost.tar.xz "boost-$BOOST_VERSION/boost"
+
+      - name: Build
+        run: |
+          boost="$PWD/boost-$BOOST_VERSION"
+          command -v cygpath >/dev/null && boost="$(cygpath -m "$boost")"
+          args=(-DBoost_NO_BOOST_CMAKE=ON "-DBOOST_ROOT=$boost" "-DBoost_INCLUDE_DIR=$boost")
+          if [ "$RUNNER_OS" = Windows ]; then
+            args+=(-A "${{ matrix.arch }}")
+          else
+            args+=(-DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS=-static)
+          fi
+          cmake -S . -B build-cmake "${args[@]}"
+          cmake --build build-cmake --config Release --parallel
+
+      - name: Package
+        run: |
+          dir="erangel-server-${{ matrix.name }}"
+          mkdir "$dir"
+          if [ "$RUNNER_OS" = Windows ]; then
+            cp build-cmake/Release/Erangel-LAN-Server.exe "$dir/"
+          else
+            cp build-cmake/Erangel-LAN-Server "$dir/"
+          fi
+          cp -r RuntimeAssets server.conf ErangelLateJoin.ini LICENSE README.md "$dir/"
+          if [ "$RUNNER_OS" = Windows ]; then
+            cmake -E tar cf "$dir.zip" --format=zip "$dir"
+          else
+            tar czf "$dir.tar.gz" "$dir"
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: erangel-server-${{ matrix.name }}
+          path: |
+            erangel-server-*.zip
+            erangel-server-*.tar.gz
+          if-no-files-found: error
+
+  # The game is x64 only, so the join client has a single build.
+  client:
+    name: client-amd64
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Mono compiler
+        run: sudo apt-get update && sudo apt-get install -y mono-devel
+      - name: Build and package
+        run: |
+          sh build-join.sh
+          mkdir -p erangel-client-amd64/JoinClient
+          cp Join-Erangel.exe Join-Erangel.cmd lan-port.txt LICENSE erangel-client-amd64/
+          cp -r JoinClient/RuntimeAssets erangel-client-amd64/JoinClient/
+          zip -qr erangel-client-amd64.zip erangel-client-amd64
+      - uses: actions/upload-artifact@v7
+        with:
+          name: erangel-client-amd64
+          path: erangel-client-amd64.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [server, client]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --generate-notes
