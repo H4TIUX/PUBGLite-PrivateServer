@@ -1,8 +1,5 @@
 #pragma once
 
-#include <windows.h>
-#include <bcrypt.h>
-
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -10,6 +7,8 @@
 #include <optional>
 #include <string>
 #include <string_view>
+
+#include "net/Digest.h"
 
 namespace ogbg::game::erangel {
 
@@ -28,18 +27,13 @@ inline std::optional<std::string> signedEntryAccount(std::string_view ticket, st
     const auto parsed = std::from_chars(ticket.data()+first+1,ticket.data()+second,expiry);
     if (parsed.ec != std::errc{} || parsed.ptr != ticket.data()+second || expiry<now || expiry-now>120) return {};
 
-    BCRYPT_ALG_HANDLE algorithm = nullptr;
-    BCRYPT_HASH_HANDLE hash = nullptr;
-    const auto payload = domain + ":" + std::string(ticket.substr(0,second));
     std::array<unsigned char,32> digest{};
-    const auto bytes = [](std::string_view text){ return reinterpret_cast<PUCHAR>(const_cast<char*>(text.data())); };
-    const bool valid = BCryptOpenAlgorithmProvider(&algorithm,BCRYPT_SHA256_ALGORITHM,nullptr,BCRYPT_ALG_HANDLE_HMAC_FLAG)==0 &&
-        BCryptCreateHash(algorithm,&hash,nullptr,0,bytes(key),static_cast<ULONG>(key.size()),0)==0 &&
-        BCryptHashData(hash,bytes(payload),static_cast<ULONG>(payload.size()),0)==0 &&
-        BCryptFinishHash(hash,digest.data(),static_cast<ULONG>(digest.size()),0)==0;
-    if (hash) BCryptDestroyHash(hash);
-    if (algorithm) BCryptCloseAlgorithmProvider(algorithm,0);
+    const auto payload = domain + ":" + std::string(ticket.substr(0,second));
+    const bool valid = crypto::hmacSha256(
+        reinterpret_cast<const unsigned char*>(key.data()), key.size(),
+        reinterpret_cast<const unsigned char*>(payload.data()), payload.size(), digest.data());
     if (!valid) return {};
+
 
     constexpr char hex[] = "0123456789abcdef";
     const auto signature = ticket.substr(second+1);

@@ -1,8 +1,5 @@
 #include "net/StatelessConnect.h"
 
-#include <bcrypt.h>
-#include <ws2tcpip.h>
-
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -11,8 +8,6 @@
 
 #include "core/Log.h"
 #include "net/UeBitStream.h"
-
-#pragma comment(lib, "bcrypt.lib")
 
 namespace ogbg::net {
 namespace {
@@ -27,8 +22,7 @@ constexpr float kMaxCookieLifetime = (kSecretUpdateSeconds + kSecretUpdateVarian
 constexpr float kClockBase = 1.f;
 
 bool randomBytes(void* buffer, std::size_t size) {
-    return ::BCryptGenRandom(nullptr, static_cast<PUCHAR>(buffer), static_cast<ULONG>(size),
-                             BCRYPT_USE_SYSTEM_PREFERRED_RNG) == 0;
+    return crypto::randomBytes(buffer, size);
 }
 
 // stateless_418.cpp:599-602 reads the two packet sequences straight out of the verified cookie:
@@ -58,33 +52,12 @@ std::string hex(const unsigned char* data, std::size_t size) {
     return text;
 }
 
-// FSHA1::HMACBuffer with a 64 byte key - the key is exactly one SHA1 block, so CNG's HMAC
-// consumes it without the engine's pad/shorten path.
+// FSHA1::HMACBuffer with a 64 byte key - the key is exactly one SHA1 block, so the HMAC
+// consumes it without the engine's pad/shorten path. boost.uuid's sha1 via ogbg::crypto is
+// the drop-in for the CNG call chain that used to live here.
 bool hmacSha1(const unsigned char* key, std::size_t keyLength, const unsigned char* message,
               std::size_t messageLength, unsigned char* output) {
-    BCRYPT_ALG_HANDLE algorithm = nullptr;
-    BCRYPT_HASH_HANDLE hash = nullptr;
-    bool ok = ::BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA1_ALGORITHM, nullptr,
-                                            BCRYPT_ALG_HANDLE_HMAC_FLAG) == 0;
-    if (ok) {
-        ok = ::BCryptCreateHash(algorithm, &hash, nullptr, 0, const_cast<PUCHAR>(key),
-                                static_cast<ULONG>(keyLength), 0) == 0;
-    }
-    if (ok) {
-        ok = ::BCryptHashData(hash, const_cast<PUCHAR>(message), static_cast<ULONG>(messageLength),
-                              0) == 0;
-    }
-    if (ok) {
-        ok = ::BCryptFinishHash(hash, output,
-                                static_cast<ULONG>(StatelessConnect::kCookieBytes), 0) == 0;
-    }
-    if (hash != nullptr) {
-        ::BCryptDestroyHash(hash);
-    }
-    if (algorithm != nullptr) {
-        ::BCryptCloseAlgorithmProvider(algorithm, 0);
-    }
-    return ok;
+    return crypto::hmacSha1(key, keyLength, message, messageLength, output);
 }
 
 }  // namespace
@@ -125,9 +98,7 @@ void StatelessConnect::rotateSecretIfDue() {
 }
 
 std::string StatelessConnect::addressOf(const sockaddr_in& peer) {
-    char ip[INET_ADDRSTRLEN] = {0};
-    ::inet_ntop(AF_INET, &peer.sin_addr, ip, sizeof(ip));
-    return std::string(ip) + ":" + std::to_string(ntohs(peer.sin_port));
+    return net::addressOf(peer);
 }
 
 void StatelessConnect::generateCookie(const std::string& address, unsigned secretId, float timestamp,

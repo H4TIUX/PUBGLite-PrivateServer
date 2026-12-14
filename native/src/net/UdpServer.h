@@ -2,16 +2,13 @@
 
 #include <atomic>
 #include <functional>
+#include <memory>
 #include <string>
 #include <thread>
 #include <vector>
-#include "net/LanNetworkPolicy.h"
 
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
-#include <winsock2.h>
-#include <ws2tcpip.h>
+#include "net/BoostPlatform.h"
+#include "net/LanNetworkPolicy.h"
 
 namespace ogbg::udp {
 
@@ -21,7 +18,9 @@ using PacketHandler =
 enum class DatagramResult { Sent, PacketLost, Failed };
 
 // Single datagram socket for the game port. The match host owns one of these; every inbound
-// datagram is handed to the handler on the receive thread.
+// datagram is handed to the handler on the receive thread. boost.asio provides the socket
+// layer (and performs WSAStartup itself on Windows), while the peer addressing keeps the raw
+// sockaddr_in the rest of the net code passes around.
 class UdpServer {
 public:
     UdpServer() = default;
@@ -41,7 +40,10 @@ public:
 private:
     void receiveLoop();
 
-    SOCKET socket_ = INVALID_SOCKET;
+    // The io_context outlives the socket because the receive thread still holds it while
+    // stop() joins; both are reset together after the join.
+    std::unique_ptr<boost::asio::io_context> io_;
+    std::unique_ptr<boost::asio::ip::udp::socket> socket_;
     unsigned short port_ = 0;
     std::atomic<bool> running_{false};
     std::thread receiveThread_;

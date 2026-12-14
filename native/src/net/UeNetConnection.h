@@ -24,11 +24,6 @@
 #include <vector>
 #include <set>
 
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
-#include <winsock2.h>
-
 #include "net/UeBitStream.h"
 #include "net/UdpServer.h"
 #include "net/NetObjectIds.h"

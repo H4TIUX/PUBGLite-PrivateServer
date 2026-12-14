@@ -125,9 +125,6 @@ public static class JoinErangelLan {
             if (!IPAddress.TryParse(serverAddress, out address) || address.AddressFamily != AddressFamily.InterNetwork ||
                 port < 1 || port > 65535)
                 throw new InvalidDataException("The LAN server address or port is invalid.");
-            if (!LanNetworkPolicy.IsLocalServer(address))
-                throw new InvalidDataException("Only hosts on this computer or the same local IPv4 subnet can be joined.");
-
             string win64 = Path.GetDirectoryName(root);
             string client = Path.GetFullPath(String.IsNullOrEmpty(gamePath) ? Path.Combine(win64, ClientFile) : gamePath);
             if (!String.Equals(Path.GetFileName(client), ClientFile, StringComparison.OrdinalIgnoreCase) || !File.Exists(client))

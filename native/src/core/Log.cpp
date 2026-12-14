@@ -1,9 +1,6 @@
 #include "core/Log.h"
 #include "core/PlayerWatch.h"
 
-#include <windows.h>
-#include <wincrypt.h>
-
 #include <array>
 
 #include <atomic>
@@ -16,6 +13,9 @@
 #include <fstream>
 #include <mutex>
 #include <random>
+
+#include "net/Digest.h"
+#include "net/PlatformProcess.h"
 
 namespace ogbg::log {
 namespace {
@@ -48,30 +48,23 @@ void appendMatchLog(const char* stamp, const char* level, const char* component,
 }
 
 std::string workerBuildSha256() {
-    std::array<wchar_t,32768> module{};
-    const DWORD length = GetModuleFileNameW(nullptr,module.data(),static_cast<DWORD>(module.size()));
-    if (!length || length >= module.size()) return "unavailable";
-    std::ifstream file(std::filesystem::path(module.data()),std::ios::binary);
+    // SHA-256 of this binary, logged with every match id. The old build hashed the module
+    // through CNG; the portable digest in net/Digest.h does it on every platform now.
+    const std::string path = process::executablePath();
+    if (path.empty()) return "unavailable";
+    std::ifstream file(path,std::ios::binary);
     if (!file.is_open()) return "unavailable";
 
-    HCRYPTPROV provider = 0;
-    if (!CryptAcquireContextW(&provider,nullptr,nullptr,PROV_RSA_AES,CRYPT_VERIFYCONTEXT))
-        return "unavailable";
-    HCRYPTHASH hash = 0;
-    bool success = CryptCreateHash(provider,CALG_SHA_256,0,0,&hash) != FALSE;
-    std::array<BYTE,32768> chunk{};
-    while (success && file) {
+    crypto::Sha256 hash;
+    std::array<unsigned char,32768> chunk{};
+    while (file) {
         file.read(reinterpret_cast<char*>(chunk.data()),chunk.size());
         const auto size = file.gcount();
-        if (size) success = CryptHashData(hash,chunk.data(),static_cast<DWORD>(size),0) != FALSE;
+        if (size) hash.process(chunk.data(),static_cast<std::size_t>(size));
     }
-    std::array<BYTE,32> digest{};
-    DWORD size = static_cast<DWORD>(digest.size());
-    success = success && file.eof() && !file.bad() &&
-        CryptGetHashParam(hash,HP_HASHVAL,digest.data(),&size,0) != FALSE && size == digest.size();
-    if (hash) CryptDestroyHash(hash);
-    CryptReleaseContext(provider,0);
-    if (!success) return "unavailable";
+    std::array<unsigned char,32> digest{};
+    hash.finish(digest.data());
+    if (file.bad()) return "unavailable";
 
     constexpr char hex[] = "0123456789ABCDEF";
     std::string result;
@@ -93,14 +86,14 @@ const char* levelTag(Level level) {
     return "?????";
 }
 
-WORD levelColor(Level level) {
+process::ConsoleColor levelColor(Level level) {
     switch (level) {
-        case Level::Debug: return FOREGROUND_INTENSITY;
-        case Level::Info:  return FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE;
-        case Level::Warn:  return FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY;
-        case Level::Error: return FOREGROUND_RED | FOREGROUND_INTENSITY;
+        case Level::Debug: return process::ConsoleColor::Debug;
+        case Level::Info:  return process::ConsoleColor::Info;
+        case Level::Warn:  return process::ConsoleColor::Warn;
+        case Level::Error: return process::ConsoleColor::Error;
     }
-    return FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE;
+    return process::ConsoleColor::Default;
 }
 
 }  // namespace
@@ -175,22 +168,19 @@ void write(Level level, const char* component, const std::string& message) {
     const int millis = static_cast<int>(
         std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()).count() % 1000);
     std::tm parts{};
-    localtime_s(&parts, &seconds);
+    if (!process::localTime(seconds, parts)) {
+        std::memset(&parts, 0, sizeof(parts));
+    }
 
     char stamp[32];
     std::strftime(stamp, sizeof(stamp), "%Y-%m-%d %H:%M:%S", &parts);
     char stampMs[40];
     std::snprintf(stampMs, sizeof(stampMs), "%s.%03d", stamp, millis);
 
-    const HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
     std::lock_guard<std::mutex> lock(g_writeMutex);
-    if (console != INVALID_HANDLE_VALUE) {
-        SetConsoleTextAttribute(console, levelColor(level));
-    }
+    process::consoleColor(levelColor(level));
     std::printf("[%s] [%s] [%-8s] %s\n", stampMs, levelTag(level), component, message.c_str());
-    if (console != INVALID_HANDLE_VALUE) {
-        SetConsoleTextAttribute(console, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
-    }
+    process::consoleColor(process::ConsoleColor::Default);
     std::fflush(stdout);
     // Keep gameplay diagnostics and omit connection/authentication payloads.
     constexpr const char* matchComponents[] = {"match-id","startup","battle-royale","erangel-bots",
